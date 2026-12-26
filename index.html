@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Наш Холодильник</title>
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Наша Семья">
+<style>
+  .ny-bar { background: linear-gradient(90deg, #fff5f2, #f0f7ff); border: 1px solid #e6dfd3; border-radius: 12px; padding: 7px 12px; margin-bottom: 10px; text-align: center; font-size: 13px; font-weight: 700; color: #2c2a29; }
+  .snow { position: fixed; top: -10px; color: #fff; text-shadow: 0 0 4px rgba(0,0,0,0.18); pointer-events: none; z-index: 99; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+</style>
+
+  <style>
+    :root { --bg: #f3f0e8; --text: #2c2a29; --muted: #7a756e; --accent: #e06d53; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg) radial-gradient(#d8d2c5 1px, transparent 1px); background-size: 20px 20px; color: var(--text); padding-bottom: 95px; }
+    header { background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); padding: 12px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .app-title { font-size: 19px; font-weight: 800; }
+    .user-badge { background: #f0ebe1; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; color: var(--text); }
+    .cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .city-card { background: #faf8f5; border: 1px solid #ebe5d9; border-radius: 12px; padding: 8px 10px; }
+    .city-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; }
+    .weather { font-size: 13px; color: var(--accent); font-weight: 700; }
+    .members { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    .quick-hug 
+
+.quick-hug::-webkit-scrollbar { display: none; }
+
+{ margin: 14px 16px 6px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .hug-btn { background: #fff; border: 1px solid #e6dfd3; border-radius: 20px; padding: 8px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .hug-btn:active { transform: scale(0.95); background: #fff5f2; }
+    .board { padding: 12px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .note { background: #fff9c4; padding: 16px; border-radius: 4px 16px 16px 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); position: relative; word-wrap: break-word; }
+    .note::before { content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .note-meta { display: flex; justify-content: space-between; font-size: 12px; color: rgba(0,0,0,0.55); margin-bottom: 8px; font-weight: 600; }
+    .del-btn { background: none; border: none; color: rgba(0,0,0,0.35); font-size: 16px; cursor: pointer; padding: 0 4px; }
+    .note-text { font-size: 16px; line-height: 1.45; white-space: pre-wrap; }
+    .note-img { width: 100%; border-radius: 10px; display: block; margin-top: 4px; background: #fff; }
+    .fab-bar { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #2c2a29; padding: 8px 12px; border-radius: 30px; display: flex; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); z-index: 20; }
+    .fab-btn { background: transparent; color: #fff; border: none; padding: 8px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .fab-btn.primary { background: var(--accent); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal.active { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 400px; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal-title { font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+    textarea, input[type="password"] { width: 100%; border: 1px solid #ddd; border-radius: 12px; padding: 12px; font-size: 16px; font-family: inherit; resize: none; outline: none; }
+    .colors { display: flex; gap: 10px; margin: 12px 0; }
+    .color-dot { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid #e0e0e0; }
+    .color-dot.selected { border-color: #2c2a29; transform: scale(1.12); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    .btn { padding: 10px 18px; border-radius: 12px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-cancel { background: #f0ebe1; color: var(--text); }
+    .btn-save { background: var(--accent); color: #fff; }
+    canvas { border: 1px solid #ddd; border-radius: 12px; background: #fff; touch-action: none; width: 100%; height: 240px; display: block; }
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .who-btn { padding: 12px; border-radius: 14px; border: 1px solid #e6dfd3; background: #faf8f5; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 20px; grid-column: 1/-1; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <div class="app-title">🏡 Наш Холодильник</div>
+    <button class="user-badge" id="currentUserBtn" onclick="openWhoModal()">Кто я? ▾</button>
+  </div>
+  <div class="cities" id="citiesBar"></div>
+<div class="ny-bar" id="nyTimer">🎄 Загружаем новогодний таймер...</div>
+
+</header>
+<div class="quick-hug">
+  <button class="hug-btn" onclick="sendQuick('Передаю тёплый привет! ❤️')">❤️ Привет</button>
+  <button class="hug-btn" onclick="sendQuick('Доброе утро, семья! ☀️')">☀️ Доброе утро</button>
+  <button class="hug-btn" onclick="sendQuick('Пью чай и думаю о вас ☕')">☕ Пью чай</button>
+  <button class="hug-btn" onclick="sendQuick('Обнимаю всех крепко! 🤗')">🤗 Обнимаю</button>
+  <button class="hug-btn" onclick="sendQuick('Ем мандарины, пахнет праздником 🍊')">🍊 Мандарины</button>
+  <button class="hug-btn" onclick="sendQuick('Вкусно поел(а) 🍲')">🍲 Поел(а)</button>
+  <button class="hug-btn" onclick="sendQuick('Иду гулять 🚶‍♂️')">🚶‍♂️ Гуляю</button>
+  <button class="hug-btn" onclick="sendQuick('Я уже дома 🏠')">🏠 Дома</button>
+  <button class="hug-btn" onclick="sendQuick('С наступающим Новым годом! 🎄✨')">🎄 С наступающим!</button>
+  <button class="hug-btn" onclick="sendQuick('Спокойной ночи, всем сладких снов 😴')">😴 Спокойной ночи</button>
+</div>
+<div class="board" id="board"><div class="empty">Загружаем записки с холодильника...</div></div>
+<div class="fab-bar">
+  <button class="fab-btn primary" onclick="openTextModal()">✏️ Записка</button>
+  <button class="fab-btn" onclick="openDrawModal()">🎨 Рисунок</button>
+  <button class="fab-btn" onclick="document.getElementById('photoInput').click()">📷 Фото</button>
+  <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(event)">
+</div>
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <h3 class="modal-title">🔒 Семейный вход</h3>
+    <p style="font-size:14px; color:var(--muted); margin-top:0;">Введите секретный пароль семьи один раз:</p>
+    <input type="password" id="passInput" placeholder="Пароль...">
+    <div class="modal-actions"><button class="btn btn-save" style="width:100%" onclick="checkPass()">Войти</button></div>
+  </div>
+</div>
+<div class="modal" id="whoModal">
+  <div class="modal-box">
+    <h3 class="modal-title">👋 Кто сейчас зашёл?</h3>
+    <div class="who-grid" id="whoGrid"></div>
+  </div>
+</div>
+<div class="modal" id="textModal">
+  <div class="modal-box">
+    <h3 class="modal-title">📝 Новая записка</h3>
+    <textarea id="noteText" rows="4" placeholder="Напишите что-нибудь тёплое..."></textarea>
+    <div class="colors" id="colorPicker">
+      <div class="color-dot selected" style="background:#fff9c4" data-c="#fff9c4"></div>
+      <div class="color-dot" style="background:#ffccbc" data-c="#ffccbc"></div>
+      <div class="color-dot" style="background:#c8e6c9" data-c="#c8e6c9"></div>
+      <div class="color-dot" style="background:#bbdefb" data-c="#bbdefb"></div>
+      <div class="color-dot" style="background:#f8bbd0" data-c="#f8bbd0"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModals()">Отмена</button>
+      <button class="btn btn-save" onclick="saveTextNote()">Приклеить</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="drawModal">
+  <div class="modal-box">
+    <h3 class="modal-title">🎨 Нарисовать пальцем</h3>
+    <canvas id="pad" width="600" height="420"></canvas>
+       <div class="colors" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="color-dot selected" style="background:#2c2a29; width:26px; height:26px;" onclick="setBrush('#2c2a29', this)"></div>
+        <div class="color-dot" style="background:#e53935; width:26px; height:26px;" onclick="setBrush('#e53935', this)"></div>
+        <div class="color-dot" style="background:#fb8c00; width:26px; height:26px;" onclick="setBrush('#fb8c00', this)"></div>
+        <div class="color-dot" style="background:#fdd835; width:26px; height:26px;" onclick="setBrush('#fdd835', this)"></div>
+        <div class="color-dot" style="background:#43a047; width:26px; height:26px;" onclick="setBrush('#43a047', this)"></div>
+        <div class="color-dot" style="background:#1e88e5; width:26px; height:26px;" onclick="setBrush('#1e88e5', this)"></div>
+        <div class="color-dot" style="background:#8e24aa; width:26px; height:26px;" onclick="setBrush('#8e24aa', this)"></div>
+        <div class="color-dot" style="background:#ec407a; width:26px; height:26px;" onclick="setBrush('#ec407a', this)"></div>
+        <div class="color-dot" style="background:#6d4c41; width:26px; height:26px;" onclick="setBrush('#6d4c41', this)"></div>
+      </div>
+      <button class="btn btn-cancel" style="padding:6px 12px; font-size:13px;" onclick="clearPad()">Очистить</button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModals()">Отмена</button>
+      <button class="btn btn-save" onclick="saveDrawing()">На холодильник</button>
+    </div>
+  </div>
+</div>
+<script>
+const SUPABASE_URL = 'https://qndjjvspotdrwfuurhbn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rL8L3rAQrZH3fgDSy-7UjA_qOAJ_RUc';
+const FAMILY_PASS = '4mJMekrxH90';
+
+const MEMBERS = ['Паша', 'Мама', 'Папа', 'Бабуля', 'Галочка', 'Гоша', 'Наташа'];
+const CITIES = [
+  { name: 'Ростов-на-Дону', members: 'Паша', lat: 47.2357, lon: 39.7015 },
+  { name: 'Новороссийск', members: 'Бабуля, Папа, Мама, Галочка', lat: 44.7239, lon: 37.7686 },
+  { name: 'Горно-Алтайск', members: 'Гоша, Наташа', lat: 51.9581, lon: 85.9603 }
+];
+
+let currentUser = localStorage.getItem('family_user') || '';
+let selectedColor = '#fff9c4';
+const pad = document.getElementById('pad');
+const ctx = pad.getContext('2d');
+let drawing = false, brushColor = '#2c2a29';
+
+document.getElementById('citiesBar').innerHTML = CITIES.map((c, i) => '<div class="city-card"><div class="city-header"><span>' + c.name + '</span><span class="weather" id="w-' + i + '">...</span></div><div class="members">' + c.members + '</div></div>').join('');
+
+document.getElementById('whoGrid').innerHTML = MEMBERS.map(m => '<button class="who-btn" onclick="setUser(\'' + m + '\')">' + m + '</button>').join('') + '<button class="who-btn" style="color:var(--accent)" onclick="customUser()">+ Своё имя</button>';
+
+if (localStorage.getItem('family_auth') !== FAMILY_PASS) document.getElementById('authModal').classList.add('active');
+else if (!currentUser) openWhoModal();
+updateUserBtn(); loadWeather(); loadNotes(); setInterval(loadNotes, 15000);
+function updateNY() {
+  const diff = new Date(2027, 0, 1, 0, 0, 0) - new Date();
+  const el = document.getElementById('nyTimer');
+  if (diff <= 0) { el.innerText = '🎉 С Новым 2027 годом, любимая семья! 🥂✨'; return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff / 3600000) % 24);
+  const m = Math.floor((diff / 60000) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+  el.innerText = '🎄 До Нового года: ' + d + ' дн. ' + h + ' ч. ' + m + ' мин. ' + s + ' сек.';
+}
+updateNY(); setInterval(updateNY, 1000);
+
+
+(function makeAppIcon() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e06d53';
+  g.beginPath(); g.roundRect(0, 0, 512, 512, 110); g.fill();
+  g.fillStyle = '#ffffff';
+  g.beginPath(); g.roundRect(140, 75, 232, 362, 36); g.fill();
+  g.strokeStyle = '#e06d53'; g.lineWidth = 14;
+  g.beginPath(); g.moveTo(140, 215); g.lineTo(372, 215); g.stroke();
+  g.fillStyle = '#cbd5e1';
+  g.beginPath(); g.roundRect(170, 120, 14, 55, 7); g.fill();
+  g.beginPath(); g.roundRect(170, 255, 14, 80, 7); g.fill();
+    g.fillStyle = '#e53935';
+  g.beginPath();
+  g.moveTo(256, 285);
+  g.bezierCurveTo(256, 245, 195, 245, 195, 295);
+  g.bezierCurveTo(195, 338, 256, 378, 256, 392);
+  g.bezierCurveTo(256, 378, 317, 338, 317, 295);
+  g.bezierCurveTo(317, 245, 256, 245, 256, 285);
+  g.fill();
+
+
+  const png = c.toDataURL('image/png');
+  ['icon', 'apple-touch-icon'].forEach(rel => {
+    const link = document.createElement('link');
+    link.rel = rel; link.href = png;
+    document.head.appendChild(link);
+  });
+  const manifest = {
+    name: 'Наш Холодильник',
+    short_name: 'Холодильник',
+    start_url: '.',
+    display: 'standalone',
+    background_color: '#f3f0e8',
+    theme_color: '#f4f1ea',
+    icons: [{ src: png, sizes: '512x512', type: 'image/png' }]
+  };
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+  document.head.appendChild(mLink);
+})();
+
+
+function customUser() { const n = prompt('Введите ваше имя:'); if (n && n.trim()) setUser(n.trim()); }
+function checkPass() {
+  if (document.getElementById('passInput').value.trim() === FAMILY_PASS) {
+    localStorage.setItem('family_auth', FAMILY_PASS); closeModals(); if (!currentUser) openWhoModal();
+  } else alert('Неверный пароль!');
+}
+function openWhoModal() { document.getElementById('whoModal').classList.add('active'); }
+function setUser(name) { currentUser = name; localStorage.setItem('family_user', name); updateUserBtn(); closeModals(); }
+function updateUserBtn() { document.getElementById('currentUserBtn').innerText = (currentUser || 'Кто я?') + ' ▾'; }
+function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('active')); }
+
+async function apiReq(method, query = '', body = null) {
+  const opts = { method, headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' } };
+  if (body) opts.body = JSON.stringify(body);
+  const base = SUPABASE_URL.endsWith('/') ? SUPABASE_URL.slice(0, -1) : SUPABASE_URL;
+  const res = await fetch(base + '/rest/v1/notes' + query, opts);
+  if (!res.ok) throw new Error(await res.text());
+  return method === 'GET' ? res.json() : true;
+}
+
+async function loadWeather() {
+  const wUrl = ['https:/', 'api.open-meteo.com', 'v1', 'forecast'].join('/');
+  CITIES.forEach(async (c, i) => {
+    try {
+      const res = await fetch(wUrl + '?latitude=' + c.lat + '&longitude=' + c.lon + '&current_weather=true').then(r => r.json());
+      const t = res.current_weather.temperature;
+      document.getElementById('w-' + i).innerText = (t > 0 ? '+' + Math.round(t) : Math.round(t)) + '°C';
+    } catch (e) {}
+  });
+}
+
+async function loadNotes() {
+  const board = document.getElementById('board');
+  try {
+    const data = await apiReq('GET', '?select=*&order=created_at.desc&limit=40');
+    if (!data || !data.length) { board.innerHTML = '<div class="empty">На холодильнике пока пусто. Приклейте первую записку! 🧲</div>'; return; }
+    board.innerHTML = data.map(n => {
+      const d = new Date(n.created_at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const b = n.type === 'image' ? '<img class="note-img" src="' + n.content + '">' : '<div class="note-text">' + esc(n.content) + '</div>';
+      return '<div class="note" style="background:' + n.color + '"><div class="note-meta"><span>' + esc(n.author) + ' • ' + d + '</span><button class="del-btn" onclick="deleteNote(' + n.id + ')">✕</button></div>' + b + '</div>';
+    }).join('');
+  } catch (e) { board.innerHTML = '<div class="empty">Ошибка базы данных: ' + esc(e.message) + '</div>'; }
+}
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+document.querySelectorAll('#colorPicker .color-dot').forEach(d => d.onclick = () => {
+  document.querySelectorAll('#colorPicker .color-dot').forEach(x => x.classList.remove('selected'));
+  d.classList.add('selected'); selectedColor = d.dataset.c;
+});
+function openTextModal() { if (!currentUser) return openWhoModal(); document.getElementById('noteText').value = ''; document.getElementById('textModal').classList.add('active'); }
+async function saveTextNote() { const t = document.getElementById('noteText').value.trim(); if (!t) return; closeModals(); await apiReq('POST', '', [{ author: currentUser, content: t, type: 'text', color: selectedColor }]); loadNotes(); }
+async function sendQuick(m) {
+  if (!currentUser) return openWhoModal();
+  const board = document.getElementById('board');
+  const empty = board.querySelector('.empty');
+  if (empty) empty.remove();
+  const now = new Date().toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  board.insertAdjacentHTML('afterbegin', '<div class="note" style="background:#fff3e0; opacity:0.85;"><div class="note-meta"><span>' + esc(currentUser) + ' • ' + now + '</span></div><div class="note-text">' + esc(m) + '</div></div>');
+  try {
+    await apiReq('POST', '', [{ author: currentUser, content: m, type: 'text', color: '#fff3e0' }]);
+    loadNotes();
+  } catch (e) {
+    alert('Не удалось отправить статус, проверьте интернет');
+    loadNotes();
+  }
+}
+async function deleteNote(id) { if (confirm('Убрать эту записку с холодильника?')) { await apiReq('DELETE', '?id=eq.' + id); loadNotes(); } }
+
+function handlePhoto(e) {
+  if (!currentUser) return openWhoModal();
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = async () => {
+      const c = document.createElement('canvas'), sc = Math.min(1, 700 / img.width);
+      c.width = img.width * sc; c.height = img.height * sc;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      await apiReq('POST', '', [{ author: currentUser, content: c.toDataURL('image/jpeg', 0.72), type: 'image', color: '#ffffff' }]);
+      loadNotes();
+    }; img.src = ev.target.result;
+  }; r.readAsDataURL(f); e.target.value = '';
+}
+
+const getPos = e => { const r = pad.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (pad.width / r.width), y: (cy - r.top) * (pad.height / r.height) }; };
+const start = e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+const move = e => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.strokeStyle = brushColor; ctx.lineTo(p.x, p.y); ctx.stroke(); };
+const end = () => { drawing = false; };
+pad.addEventListener('mousedown', start); pad.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+pad.addEventListener('touchstart', start, { passive: false }); pad.addEventListener('touchmove', move, { passive: false }); pad.addEventListener('touchend', end);
+
+function openDrawModal() { if (!currentUser) return openWhoModal(); clearPad(); document.getElementById('drawModal').classList.add('active'); }
+function setBrush(c, el) { brushColor = c; el.parentElement.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected')); el.classList.add('selected'); }
+function clearPad() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, pad.width, pad.height); }
+async function saveDrawing() { closeModals(); await apiReq('POST', '', [{ author: currentUser, content: pad.toDataURL('image/png'), type: 'image', color: '#ffffff' }]); loadNotes(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadNotes(); });
+
+</script>
+</body>
+</html>
